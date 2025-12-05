@@ -142,7 +142,7 @@ type GlassCardProps = {
 
 const GlassCard = ({ children, className = "" }: GlassCardProps) => {
   const combinedClassName = ["glass-card", className].filter(Boolean).join(" ");
-  return <div className={ combinedClassName }> { children } </div>;
+  return <div className={ combinedClassName }>{ children }</div>;
 };
 
 // Animated gradient text
@@ -253,13 +253,13 @@ const ErrorState = ({
 animate = {{ scale: 1, opacity: 1 }}
 className = "error-state"
   >
-  <div className="error-icon-container" >
+  <div className="error-icon-container">
     <AlertCircle size={ 64 } />
-      < div className = "error-glow" />
+      <div className = "error-glow" />
         </div>
-        < h3 > Query Failed </h3>
-          < p > { message } </p>
-          < motion.button
+        <h3>Query Failed</h3>
+          <p>{ message }</p>
+          <motion.button
 whileHover = {{ scale: 1.05 }}
 whileTap = {{ scale: 0.95 }}
 onClick = { onRetry }
@@ -284,12 +284,12 @@ const UserProfile = ({ userId }: { userId: string }) => {
 }
 className = "empty-state"
   >
-  <div className="empty-icon" >
+  <div className="empty-icon">
     <Sparkles size={ 64 } />
       </div>
-      < h3 > Welcome to Quantum Explorer </h3>
-        < p > Enter a user ID(1 - 10) to unveil data insights </p>
-          < div className = "empty-orbits" >
+      <h3>Welcome to Quantum Explorer</h3>
+        <p>Enter a user ID(1 - 10) to unveil data insights</p>
+          <div className = "empty-orbits" >
           {
             Array.from({ length: 3 }).map((_, i) => (
               <div key= { i } className = "orbit" >
@@ -334,75 +334,75 @@ className = "fetching-overlay"
 
 {
   user && (
-    <GlassCard className="user-profile-main" >
-      <div className="profile-header" >
-        <div className="avatar-container" >
-          <div className="avatar-glow" > </div>
-            < div className = "avatar" > { user.name.charAt(0).toUpperCase() } </div>
+    <GlassCard className="user-profile-main">
+      <div className="profile-header">
+        <div className="avatar-container">
+          <div className="avatar-glow"> </div>
+            <div className = "avatar">{ user.name.charAt(0).toUpperCase() }</div>
               </div>
-              < div className = "user-info" >
-                <div className="user-title" >
+              <div className = "user-info">
+                <div className="user-title">
                   <h2>{ user.name } </h2>
-                  < div className = "user-badges" >
-                    <span className="badge verified" >
+                  <div className = "user-badges">
+                    <span className="badge verified">
                       <CheckCircle size={ 12 } />
   Verified
     </span>
-    < span className = "badge active" >
+    <span className = "badge active" >
       <Activity size={ 12 } />
   Active
     </span>
     </div>
     </div>
-    < p className = "username" > @{ user.username } </p>
-      < div className = "user-stats" >
-        <div className="stat" >
+    <p className = "username">@{ user.username }</p>
+      <div className = "user-stats">
+        <div className="stat">
           <Database size={ 14 } />
-            < span > ID: { user.id } </span>
+            <span> ID: { user.id } </span>
               </div>
-              < div className = "stat" >
+              <div className = "stat">
                 <FileText size={ 14 } />
-                  < span > { posts?.length || 0
+                  <span> { posts?.length || 0
 } Posts </span>
   </div>
-  < div className = "stat" >
+  <div className = "stat">
     <BarChart3 size={ 14 } />
-      < span > Premium </span>
+      <span> Premium </span>
       </div>
       </div>
       </div>
       </div>
 
-      < div className = "contact-grid" >
-        <div className="contact-item" >
-          <div className="contact-icon" >
+      <div className = "contact-grid" >
+        <div className="contact-item">
+          <div className="contact-icon">
             <Mail size={ 20 } />
               </div>
-              < div >
+              <div>
               <label>Email </label>
-              < a href = {`mailto:${user.email}`} className = "contact-value" >
+              <a href = {`mailto:${user.email}`} className = "contact-value" >
                 { user.email }
                 </a>
                 </div>
                 </div>
-                < div className = "contact-item" >
-                  <div className="contact-icon" >
+                <div className = "contact-item" >
+                  <div className="contact-icon">
                     <Phone size={ 20 } />
                       </div>
-                      < div >
+                      <div>
                       <label>Phone </label>
-                      < a href = {`tel:${user.phone}`} className = "contact-value" >
+                      <a href = {`tel:${user.phone}`} className = "contact-value" >
                         { user.phone }
                         </a>
                         </div>
                         </div>
-                        < div className = "contact-item" >
-                          <div className="contact-icon" >
+                        <div className = "contact-item" >
+                          <div className="contact-icon">
                             <Globe size={ 20 } />
                               </div>
-                              < div >
+                              <div>
                               <label>Website </label>
-                              < a
+                              <a
 href = {`http://${user.website}`}
 target = "_blank"
 rel = "noopener noreferrer"
@@ -414,28 +414,28 @@ className = "contact-value"
   </div>
   </div>
 
-  < div className = "info-grid" >
-    <GlassCard className="info-card" >
-      <div className="info-header" >
+  <div className = "info-grid" >
+    <GlassCard className="info-card">
+      <div className="info-header">
         <Building size={ 20 } />
-          < h4 > Company </h4>
+          <h4>Company</h4>
           </div>
-          < h3 > { user.company.name } </h3>
-          < p className = "catchphrase" > "{user.company.catchPhrase}" </p>
-            < div className = "info-tag" > { user.company.bs } </div>
+          <h3>{ user.company.name }</h3>
+          <p className = "catchphrase">"{user.company.catchPhrase}"</p>
+            <div className = "info-tag">{ user.company.bs }</div>
               </GlassCard>
 
-              < GlassCard className = "info-card" >
-                <div className="info-header" >
+              <GlassCard className = "info-card" >
+                <div className="info-header">
                   <MapPin size={ 20 } />
-                    < h4 > Location </h4>
+                    <h4>Location</h4>
                     </div>
-                    < h3 > { user.address.city } </h3>
+                    <h3>{ user.address.city }</h3>
                     <p>
 { " " }
 { user.address.street }, { user.address.suite } { " " }
 </p>
-  < div className = "info-tag" > { user.address.zipcode } </div>
+  <div className = "info-tag">{ user.address.zipcode }</div>
     </GlassCard>
     </div>
     </GlassCard>
@@ -449,19 +449,19 @@ className = "contact-value"
 }
 className = "posts-section"
   >
-  <div className="section-header" >
-    <div className="section-title" >
+  <div className="section-header">
+    <div className="section-title">
       <FileText size={ 24 } />
-        < h3 > Quantum Posts </h3>
-          < span className = "count-badge" > { posts.length } </span>
+        <h3>Quantum Posts</h3>
+          <span className = "count-badge">{ posts.length }</span>
             </div>
-            < p className = "section-subtitle" >
+            <p className = "section-subtitle">
               { " "}
               Data stream analysis from user activity{ " " }
 </p>
   </div>
 
-  < div className = "posts-grid" >
+  <div className = "posts-grid" >
   {
     posts.slice(0, 8).map((post: PostData, index: number) => (
       <motion.div
@@ -472,23 +472,23 @@ transition = {{ delay: index * 0.1 }}
 whileHover = {{ y: -8 }}
 className = "post-card"
   >
-  <div className="post-header" >
-    <span className="post-id" >#{ post.id } </span>
-      < div className = "post-meta" >
-        <span className="post-time" > 3 min </span>
-          < div className = "post-status" > </div>
+  <div className="post-header">
+    <span className="post-id">#{ post.id } </span>
+      <div className = "post-meta" >
+        <span className="post-time"> 3 min </span>
+          <div className = "post-status"> </div>
             </div>
             </div>
-            < h4 > { post.title } </h4>
-            < p className = "post-body" > { post.body.substring(0, 100) }...</p>
-              < div className = "post-footer" >
+            <h4>{ post.title }</h4>
+            <p className = "post-body">{ post.body.substring(0, 100) }...</p>
+              <div className = "post-footer" >
                 <motion.button whileHover={ { x: 5 } } className = "read-more" >
                   Analyze
-                  < ChevronRight size = { 16} />
+                  <ChevronRight size = { 16} />
                     </motion.button>
-                    < div className = "post-tags" >
-                      <span className="tag" > Data </span>
-                        < span className = "tag" > User </span>
+                    <div className = "post-tags" >
+                      <span className="tag"> Data </span>
+                        <span className = "tag" > User </span>
                           </div>
                           </div>
                           </motion.div>
@@ -497,7 +497,7 @@ className = "post-card"
 
 {
   posts.length > 8 && (
-    <div className="view-all" >
+    <div className="view-all">
       <motion.button
                 whileHover={ { scale: 1.05 } }
   whileTap = {{ scale: 0.95 }
@@ -505,7 +505,7 @@ className = "post-card"
 className = "view-all-btn"
   >
   Load Quantum Stream({ posts.length } total)
-    < ChevronRight size = { 18} />
+    <ChevronRight size = { 18} />
       </motion.button>
       </div>
           )}
@@ -593,62 +593,62 @@ return (
 animate = {{ y: 0 }}
 className = "cosmic-header"
   >
-  <div className="header-content" >
+  <div className="header-content">
     <motion.div whileHover={ { scale: 1.05 } } className = "logo-container" >
-      <div className="logo-icon" >
+      <div className="logo-icon">
         <Terminal size={ 32 } />
-          < div className = "logo-glow" > </div>
+          <div className = "logo-glow"> </div>
             </div>
-            < div >
+            <div>
             <h1 className="logo-title" >
               <GradientText>Quantum </GradientText> Explorer
               </h1>
-              < p className = "logo-subtitle" >
+              <p className = "logo-subtitle" >
                 { " "}
 Next - Gen Data Visualization Platform{ " " }
 </p>
   </div>
   </motion.div>
 
-  < div className = "header-stats" >
-    <div className="stat" >
+  <div className = "header-stats" >
+    <div className="stat">
       <Database size={ 16 } />
-        < span > Cache: 100 % </span>
+        <span> Cache: 100 % </span>
           </div>
-          < div className = "stat" >
+          <div className = "stat" >
             <Activity size={ 16 } />
-              < span > API: Live </span>
+              <span> API: Live </span>
                 </div>
-                < div className = "stat" >
+                <div className = "stat" >
                   <Rocket size={ 16 } />
-                    < span > v2.0.0 </span>
+                    <span> v2.0.0 </span>
                       </div>
                       </div>
                       </div>
                       </motion.header>
 
-                      < main className = "app-main" >
+                      <main className = "app-main" >
                         <div className="cosmic-container" >
                           {/* Quantum Control Panel */ }
-                          < motion.div
+                          <motion.div
 initial = {{ opacity: 0, y: 30 }}
 animate = {{ opacity: 1, y: 0 }}
 className = "control-panel"
   >
-  <GlassCard className="search-section" >
-    <div className="search-header" >
-      <div className="search-title" >
+  <GlassCard className="search-section">
+    <div className="search-header">
+      <div className="search-title">
         <Search size={ 22 } />
-          < h2 > Quantum Query </h2>
+          <h2>Quantum Query</h2>
             </div>
-            < div className = "api-indicator" >
-              <div className="indicator-dot" > </div>
-                < span > JSONPlaceholder v1.0 </span>
+            <div className = "api-indicator" >
+              <div className="indicator-dot"> </div>
+                <span> JSONPlaceholder v1.0 </span>
                   </div>
                   </div>
 
-                  < div className = "search-input-container" >
-                    <div className="input-field" >
+                  <div className = "search-input-container" >
+                    <div className="input-field">
                       <input
                     type="text"
 value = { inputValue }
@@ -656,12 +656,12 @@ onChange = {(e) => setInputValue(e.target.value)}
 placeholder = "Enter quantum identifier (1-10)..."
 className = "quantum-input"
   />
-  <div className="input-helper" >
+  <div className="input-helper">
     <span>Experimental IDs: 1 - 10 | Stress Test: 999 </span>
       </div>
       </div>
 
-      < motion.button
+      <motion.button
 whileHover = {{ scale: 1.05 }}
 whileTap = {{ scale: 0.95 }}
 onClick = {() => setUserId(inputValue)}
@@ -675,7 +675,7 @@ className = "quantum-btn"
 {/* Quick Access Grid */ }
 <div className="quick-access" >
   <h3>Quantum Nodes </h3>
-    < div className = "node-grid" >
+    <div className = "node-grid" >
     {
       [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((id) => (
         <motion.button
@@ -686,10 +686,10 @@ onClick = {() => handleQuickSelect(id.toString())}
 className = {`node ${inputValue === id.toString() ? "node-active" : ""
   }`}
                     >
-  <div className="node-icon" >
+  <div className="node-icon">
     <User size={ 14 } />
       </div>
-      < span className = "node-label" > Node { id } </span>
+      <span className = "node-label" > Node { id } </span>
         </motion.button>
                   ))}
 </div>
@@ -698,10 +698,10 @@ className = {`node ${inputValue === id.toString() ? "node-active" : ""
 {/* Search History */ }
 {
   searchHistory.length > 0 && (
-    <div className="history-section" >
-      <div className="history-header" >
+    <div className="history-section">
+      <div className="history-header">
         <h3>Temporal Log </h3>
-          < button
+          <button
   onClick = {() => setSearchHistory([])
 }
 className = "clear-history"
@@ -709,7 +709,7 @@ className = "clear-history"
   Purge Log
     </button>
     </div>
-    < div className = "history-items" >
+    <div className = "history-items" >
     {
       searchHistory.map((item) => (
         <motion.button
@@ -719,7 +719,7 @@ onClick = {() => handleQuickSelect(item)}
 className = "history-item"
   >
   <Clock size={ 12 } />
-    < span > ID: { item } </span>
+    <span> ID: { item } </span>
       </motion.button>
                     ))}
 </div>
@@ -728,27 +728,27 @@ className = "history-item"
 </GlassCard>
 
 {/* Stats Dashboard */ }
-<GlassCard className="stats-dashboard" >
-  <div className="dashboard-header" >
+<GlassCard className="stats-dashboard">
+  <div className="dashboard-header">
     <Activity size={ 22 } />
-      < h2 > Quantum Dashboard </h2>
+      <h2>Quantum Dashboard</h2>
         </div>
 
-        < div className = "stats-grid" >
-          <div className="stat-card" >
+        <div className = "stats-grid" >
+          <div className="stat-card">
             <div
                     className="stat-icon"
 style = {{ background: `${COLORS.primary.main}20` }}
                   >
   <Users size={ 20 } style = {{ color: COLORS.primary.main }} />
     </div>
-    < div className = "stat-info" >
+    <div className = "stat-info" >
       <span className="stat-value" > 10 </span>
-        < span className = "stat-label" > Active Nodes </span>
+        <span className = "stat-label" > Active Nodes </span>
           </div>
           </div>
 
-          < div className = "stat-card" >
+          <div className = "stat-card" >
             <div
                     className="stat-icon"
 style = {{ background: `${COLORS.secondary.main}20` }}
@@ -758,45 +758,45 @@ style = {{ background: `${COLORS.secondary.main}20` }}
 style = {{ color: COLORS.secondary.main }}
                     />
   </div>
-  < div className = "stat-info" >
+  <div className = "stat-info" >
     <span className="stat-value" >∞</span>
-      < span className = "stat-label" > Cache Hits </span>
+      <span className = "stat-label" > Cache Hits </span>
         </div>
         </div>
 
-        < div className = "stat-card" >
+        <div className = "stat-card" >
           <div
                     className="stat-icon"
 style = {{ background: `${COLORS.success}20` }}
                   >
   <Lightning size={ 20 } style = {{ color: COLORS.success }} />
     </div>
-    < div className = "stat-info" >
+    <div className = "stat-info" >
       <span className="stat-value" >< 50ms </span>
-        < span className = "stat-label" > Query Speed </span>
+        <span className = "stat-label" > Query Speed </span>
           </div>
           </div>
 
-          < div className = "stat-card" >
+          <div className = "stat-card" >
             <div
                     className="stat-icon"
 style = {{ background: `${COLORS.warning}20` }}
                   >
   <BarChart3 size={ 20 } style = {{ color: COLORS.warning }} />
     </div>
-    < div className = "stat-info" >
+    <div className = "stat-info" >
       <span className="stat-value" > 100 % </span>
-        < span className = "stat-label" > Uptime </span>
+        <span className = "stat-label" > Uptime </span>
           </div>
           </div>
           </div>
 
-          < div className = "dashboard-footer" >
-            <div className="cache-status" >
-              <div className="status-indicator" > </div>
-                < span > Cache Active: 5 minutes </span>
+          <div className = "dashboard-footer" >
+            <div className="cache-status">
+              <div className="status-indicator"> </div>
+                <span> Cache Active: 5 minutes </span>
                   </div>
-                  < button
+                  <button
 onClick = {() => queryClient.invalidateQueries()}
 className = "refresh-cache"
   >
@@ -814,14 +814,14 @@ animate = {{ opacity: 1 }}
 transition = {{ delay: 0.2 }}
 className = "profile-section"
   >
-  <div className="section-header" >
-    <div className="section-title" >
+  <div className="section-header">
+    <div className="section-title">
       <User size={ 28 } />
         <h2>
-                  Quantum Profile < span className = "profile-id" >#{ userId } </span>
+                  Quantum Profile <span className = "profile-id" >#{ userId } </span>
   </h2>
   </div>
-  < div className = "section-controls" >
+  <div className = "section-controls" >
     <motion.button
                   whileHover={ { scale: 1.05 } }
 whileTap = {{ scale: 0.95 }}
@@ -830,7 +830,7 @@ className = "control-btn"
   <Code size={ 16 } />
                   Export Data
   </motion.button>
-  < motion.button
+  <motion.button
 whileHover = {{ scale: 1.05 }}
 whileTap = {{ scale: 0.95 }}
 className = "control-btn secondary"
@@ -841,7 +841,7 @@ className = "control-btn secondary"
   </div>
   </div>
 
-  < UserProfile userId = { userId } />
+  <UserProfile userId = { userId } />
     </motion.div>
 
 {/* Features Showcase */ }
@@ -851,18 +851,18 @@ animate = {{ opacity: 1, y: 0 }}
 transition = {{ delay: 0.4 }}
 className = "features-showcase"
   >
-  <div className="showcase-header" >
+  <div className="showcase-header">
     <h2>
     <Star size={ 28 } />
-      < GradientText > Quantum Features </GradientText>
+      <GradientText> Quantum Features </GradientText>
         </h2>
-        < p className = "showcase-subtitle" >
+        <p className = "showcase-subtitle" >
           { " "}
                 Powered by React Query v5 & Advanced React Patterns{ " " }
 </p>
   </div>
 
-  < div className = "features-grid" >
+  <div className = "features-grid" >
   {
     features.map((feature, index) => (
       <motion.div
@@ -888,12 +888,12 @@ style = {{
                   >
   { feature.icon }
   </div>
-  < h3 > { feature.title } </h3>
-  < p > { feature.description } </p>
-  < div className = "feature-tags" >
+  <h3>{ feature.title }</h3>
+  <p>{ feature.description }</p>
+  <div className = "feature-tags" >
     <span className="tag" > React </span>
-      < span className = "tag" > TypeScript </span>
-        < span className = "tag" > Advanced </span>
+      <span className = "tag" > TypeScript </span>
+        <span className = "tag" > Advanced </span>
           </div>
 {
   activeFeature === index && (
@@ -919,20 +919,20 @@ animate = {{ opacity: 1 }}
 transition = {{ delay: 0.6 }}
 className = "elite-footer"
   >
-  <div className="footer-content" >
-    <div className="footer-main" >
-      <div className="footer-brand" >
+  <div className="footer-content">
+    <div className="footer-main">
+      <div className="footer-brand">
         <Terminal size={ 20 } />
-          < span > Quantum Explorer v2.0 </span>
+          <span> Quantum Explorer v2.0 </span>
             </div>
-            < p className = "footer-text" >
+            <p className = "footer-text" >
               Built with <GradientText>React Query </GradientText> • Powered by{" "}
-                < GradientText > JSONPlaceholder API </GradientText> • Designed with{" "}
-                  < GradientText > Framer Motion </GradientText>
+                <GradientText> JSONPlaceholder API </GradientText> • Designed with{" "}
+                  <GradientText> Framer Motion </GradientText>
                     </p>
                     </div>
 
-                    < div className = "footer-links" >
+                    <div className = "footer-links" >
                       <a
               href="https://tanstack.com/query"
 target = "_blank"
@@ -942,7 +942,7 @@ className = "footer-link"
   <Cpu size={ 14 } />
               React Query
   </a>
-  < a
+  <a
 href = "https://jsonplaceholder.typicode.com"
 target = "_blank"
 rel = "noopener noreferrer"
@@ -951,7 +951,7 @@ className = "footer-link"
   <Database size={ 14 } />
               API Docs
   </a>
-  < a
+  <a
 href = "https://github.com"
 target = "_blank"
 rel = "noopener noreferrer"
@@ -960,21 +960,21 @@ className = "footer-link"
   <Code size={ 14 } />
 Source
   </a>
-  < button className = "footer-link devtools-btn" >
+  <button className = "footer-link devtools-btn" >
     <Target size={ 14 } />
               DevTools Active
   </button>
   </div>
   </div>
 
-  < div className = "footer-bottom" >
+  <div className = "footer-bottom" >
     <p>
             © 2025 loss of sleep and time API. If you found this you are wasting
             your time. Also, this project was hand crafted with time and effort.{ " " }
 </p>
-  < div className = "footer-status" >
-    <div className="status-dot active" > </div>
-      < span > System Status: Optimal </span>
+  <div className = "footer-status" >
+    <div className="status-dot active"> </div>
+      <span> System Status: Optimal </span>
         </div>
         </div>
         </motion.footer>
@@ -986,7 +986,7 @@ const App = () => {
   return (
     <QueryClientProvider client= { queryClient } >
     <AppContent />
-    < ReactQueryDevtools initialIsOpen = { false} />
+    <ReactQueryDevtools initialIsOpen = { false} />
       </QueryClientProvider>
   );
 };
